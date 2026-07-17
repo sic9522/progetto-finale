@@ -1,7 +1,10 @@
+import { Container } from "react-bootstrap";
 import { useDeezer } from "../hooks";
 import Sezione from "./Sezione";
 import Sfondo from "./Sfondo";
 const SEZIONI = [
+
+  { titolo: "Tony Pitoni", url: "/api/deezer/artist/102351482/top?limit=12" },
   {
     titolo: "Musica Italiana",
     url: "/api/deezer/playlist/6911975164/tracks?limit=12",
@@ -24,6 +27,13 @@ function SezioneRemota({ titolo, url }) {
 function Home() {
   return (
     <Sfondo>
+      <Container className="d-flex justify-content-evenly d-none d-md-flex">
+        <a href="#" className="link">TREDING</a>
+        <a href="#" className="link">PODCAST</a>
+        <a href="#" className="link">MOODS AND GENRES</a>
+        <a href="#" className="link">NEW RELEASES</a>
+        <a href="#" className="link">DISCOVER</a>
+      </Container>
       {SEZIONI.map((sezione) => (
         <SezioneRemota
           key={sezione.titolo}

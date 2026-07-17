@@ -1,12 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit"
-function essenziale (brano) {
-    return {
-        id: brano.id,
-        title: brano.title,
-        artista: brano.artist.name,
-        copertina: brano.album.cover_small,
-    }
-}
+import { essenziale } from "./brano"
 const preferitiSlice = createSlice({
     name: "preferiti",
     initialState: [],

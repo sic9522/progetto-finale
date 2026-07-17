@@ -3,8 +3,10 @@ import { Routes, Route } from "react-router-dom";
 import { Container, Row, Col } from "react-bootstrap";
 import Header from "./Components/Header";
 import Home from "./Components/Home";
+import Player from "./Components/Player";
 import Risultati from "./Components/Risultati";
 import Sidebar from "./Components/Sidebar";
+
 function App() {
   return (
     <Container fluid className="p-0">
@@ -22,6 +24,7 @@ function App() {
           </Routes>
         </Col>
       </Row>
+      <Player />
     </Container>
   );
 }

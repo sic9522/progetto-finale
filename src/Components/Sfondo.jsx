@@ -5,7 +5,13 @@ function Sfondo({ children }) {
   return (
     <div
       className="position-relative min-vh-100 m-0 p-0"
-      style={{ backgroundColor: colori.tre, backgroundImage: gradienteCss }}
+      style={{
+        backgroundColor: colori.tre,
+        backgroundImage: gradienteCss,
+        "--c1": colori.uno,
+        "--c2": colori.due,
+        "--c3": colori.tre,
+      }}
     >
       <ShaderGradientCanvas
         style={{ position: "absolute", inset: 0, zIndex: 0 }}

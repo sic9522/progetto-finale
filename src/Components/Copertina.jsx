@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { togglePreferito } from "../store/preferitiSlice";
+import { selezionaBrano } from "../store/playerSlice";
 function Cuoricino({ brano }) {
   const dispatch = useDispatch();
   const preferito = useSelector((state) =>
@@ -32,16 +33,31 @@ function Scheda({
   sottotitolo,
   classeImmagine = "",
   classeTesto = "",
+  onSeleziona,
   children,
 }) {
+  const immagineScheda = (
+    <img
+      src={immagine}
+      alt={titolo}
+      className={"img-fluid d-block " + classeImmagine}
+    />
+  );
   return (
     <>
       <div className="position-relative">
-        <img
-          src={immagine}
-          alt={titolo}
-          className={"img-fluid d-block " + classeImmagine}
-        />
+        {onSeleziona ? (
+          <button
+            type="button"
+            className="scheda-seleziona"
+            onClick={onSeleziona}
+            aria-label={"Riproduci " + titolo}
+          >
+            {immagineScheda}
+          </button>
+        ) : (
+          immagineScheda
+        )}
         {children}
       </div>
       <p className={"text-light fw-bold mb-0 text-truncate pt-1 " + classeTesto}>
@@ -56,11 +72,13 @@ function Scheda({
   );
 }
 export function CopertinaBrano({ elemento }) {
+  const dispatch = useDispatch();
   return (
     <Scheda
       immagine={elemento.album.cover_medium}
       titolo={elemento.title}
       sottotitolo={elemento.artist.name}
+      onSeleziona={() => dispatch(selezionaBrano(elemento))}
     >
       <Cuoricino brano={elemento} />
     </Scheda>

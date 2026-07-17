@@ -22,7 +22,7 @@ function Risultati() {
   if (!ricerca) {
     return (
       <Sfondo>
-        <h1 className="text-light fw-bold py-3">Nessuna ricerca</h1>
+        <h1 className="text-light fw-bold py-3 px-3">Nessuna ricerca</h1>
       </Sfondo>
     );
   }
