@@ -1,0 +1,116 @@
+.logo {
+    width: 50px;
+    margin-right: 5px;
+}
+h1 {
+    color: #1DD760;
+}
+p {
+    font-size: 20px;
+}
+.sezione-swiper {
+    --altezza-testo: 68px;
+    --swiper-navigation-color: #fff;
+    --swiper-navigation-sides-offset: 0px;
+    --swiper-navigation-top-offset: calc((100% - var(--altezza-testo)) / 2);
+    padding-inline: calc(var(--swiper-navigation-size) + 10px);
+}
+.search {
+    max-width: 280px;
+}
+@media (max-width: 575.98px) {
+    .search {
+        max-width: 200px;
+    }
+    .user {
+        margin-right: -15px;
+    }
+}
+.cuoricino {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 2;
+    display: flex;
+    padding: 6px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+}
+.cuoricino:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+@property --angolo-bordo {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+.accedi {
+    padding: 10px 12px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 700;
+    background:
+        linear-gradient(var(--c3), var(--c3)) padding-box,
+        conic-gradient(
+            from var(--angolo-bordo),
+            var(--c1),
+            var(--c2),
+            var(--c3),
+            var(--c1)
+        ) border-box;
+    animation: giraBordo 4s linear infinite;
+    cursor: pointer;
+}
+.accedi:hover {
+    animation-duration: 1.5s;
+}
+@keyframes giraBordo {
+    to {
+        --angolo-bordo: 360deg;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .accedi {
+        animation: none;
+    }
+}
+.spinner-mix {
+    position: relative;
+    width: var(--dim);
+    height: var(--dim);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--c3);
+    filter: blur(6px) contrast(1.6);
+}
+.spinner-mix .spinner-blob {
+    position: absolute;
+    inset: -25%;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+}
+.spinner-mix .b1 {
+    background: radial-gradient(circle at 35% 35%, var(--c1) 0%, transparent 55%);
+    animation: mescola 2.2s linear infinite;
+}
+.spinner-mix .b2 {
+    background: radial-gradient(circle at 65% 40%, var(--c2) 0%, transparent 55%);
+    animation: mescola 3.1s linear infinite reverse;
+}
+.spinner-mix .b3 {
+    background: radial-gradient(circle at 50% 72%, var(--c2) 0%, transparent 45%);
+    animation: mescola 1.7s linear infinite;
+}
+@keyframes mescola {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .spinner-mix .spinner-blob {
+        animation: none;
+    }
+}
